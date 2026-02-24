@@ -1,0 +1,431 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTranslations } from '../../i18n';
+import type { Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'hi' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = getTranslations(lang);
+const currentPath = `/${lang}/products`;
+const medicineCat = t.products.categories[0];
+const surgicalCat = t.products.categories[1];
+const wellnessCat = t.products.categories[2];
+const personalCareCat = t.products.categories[3];
+const ayurvedicCat = t.products.categories[4];
+const diagnosticCat = t.products.categories[5];
+---
+
+<BaseLayout lang={lang} title={t.products.title} description={t.products.subtitle} currentPath={currentPath}>
+  <section class="page-hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <h1 class="page-title">{t.products.title}</h1>
+      <p class="page-subtitle">{t.products.subtitle}</p>
+      {t.products.intro && (
+        <p class="page-intro">{t.products.intro}</p>
+      )}
+    </div>
+  </section>
+  <section class="content">
+    <div class="container">
+      <div class="medicine-section">
+        <div class="medicine-section-image">
+          <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80" alt="Pharmaceutical medicines" />
+        </div>
+        <div class="medicine-section-details">
+          <div class="block-header">
+            <div class="block-icon cat-icon-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <h3 class="medicine-section-title">{medicineCat.name}</h3>
+          </div>
+          <p class="medicine-section-desc">{medicineCat.desc}</p>
+          {'items' in medicineCat && Array.isArray(medicineCat.items) && medicineCat.items.length > 0 && (
+            <ul class="medicine-section-items">
+              {medicineCat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div class="surgical-section">
+        <div class="surgical-section-details">
+          <div class="block-header">
+            <div class="block-icon cat-icon-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 class="surgical-section-title">{surgicalCat.name}</h3>
+          </div>
+          <p class="surgical-section-desc">{surgicalCat.desc}</p>
+          {'items' in surgicalCat && Array.isArray(surgicalCat.items) && surgicalCat.items.length > 0 && (
+            <ul class="surgical-section-items">
+              {surgicalCat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div class="surgical-section-image">
+          <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" alt="Surgical and hospital supplies" />
+        </div>
+      </div>
+      <div class="medicine-section wellness-section">
+        <div class="medicine-section-image">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Wellness and OTC products" />
+        </div>
+        <div class="medicine-section-details">
+          <div class="block-header">
+            <div class="block-icon cat-icon-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="4"/><path d="m4.22 4.22 1.42 1.42m12.72 12.72 1.42 1.42M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <h3 class="medicine-section-title">{wellnessCat.name}</h3>
+          </div>
+          <p class="medicine-section-desc">{wellnessCat.desc}</p>
+          {'items' in wellnessCat && Array.isArray(wellnessCat.items) && wellnessCat.items.length > 0 && (
+            <ul class="medicine-section-items">
+              {wellnessCat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div class="surgical-section personalcare-section">
+        <div class="surgical-section-details">
+          <div class="block-header">
+            <div class="block-icon cat-icon-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="surgical-section-title">{personalCareCat.name}</h3>
+          </div>
+          <p class="surgical-section-desc">{personalCareCat.desc}</p>
+          {'items' in personalCareCat && Array.isArray(personalCareCat.items) && personalCareCat.items.length > 0 && (
+            <ul class="surgical-section-items">
+              {personalCareCat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div class="surgical-section-image">
+          <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=80" alt="Personal care products" />
+        </div>
+      </div>
+      <div class="medicine-section ayurvedic-section">
+        <div class="medicine-section-image">
+          <img src="https://images.unsplash.com/photo-1579684385127-085ef980aa2f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Ayurvedic and herbal products" />
+        </div>
+        <div class="medicine-section-details">
+          <div class="block-header">
+            <div class="block-icon cat-icon-5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/><path d="m8 14 4 4 4-4"/><path d="M12 10v8"/></svg>
+            </div>
+            <h3 class="medicine-section-title">{ayurvedicCat.name}</h3>
+          </div>
+          <p class="medicine-section-desc">{ayurvedicCat.desc}</p>
+          {'items' in ayurvedicCat && Array.isArray(ayurvedicCat.items) && ayurvedicCat.items.length > 0 && (
+            <ul class="medicine-section-items">
+              {ayurvedicCat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div class="surgical-section diagnostic-section">
+        <div class="surgical-section-details">
+          <div class="block-header">
+            <div class="block-icon cat-icon-6">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="surgical-section-title">{diagnosticCat.name}</h3>
+          </div>
+          <p class="surgical-section-desc">{diagnosticCat.desc}</p>
+          {'items' in diagnosticCat && Array.isArray(diagnosticCat.items) && diagnosticCat.items.length > 0 && (
+            <ul class="surgical-section-items">
+              {diagnosticCat.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div class="surgical-section-image">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Diagnostic and medical equipment" />
+        </div>
+      </div>
+      <div class="products-cta-box">
+        <p class="products-cta">{t.products.cta}</p>
+        <a href={`/${lang}/contact`} class="btn btn-primary">{t.contact.title}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    background: linear-gradient(135deg, #0d6efd 0%, #198754 50%, #0a58ca 100%);
+    padding: 3rem 0;
+    overflow: hidden;
+  }
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40z' fill='%23ffffff' fill-opacity='0.4'/%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .hero-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .hero-icon svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .page-hero .page-title {
+    color: #fff;
+    font-size: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+  .page-hero .page-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .page-hero .page-intro {
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 1rem;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .content {
+    padding: 2.5rem 0 3.5rem;
+  }
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .block-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+  }
+  .cat-icon-1 { background: linear-gradient(135deg, rgba(13, 110, 253, 0.15) 0%, rgba(13, 110, 253, 0.08) 100%); color: var(--color-primary); }
+  .cat-icon-2 { background: linear-gradient(135deg, rgba(25, 135, 84, 0.15) 0%, rgba(25, 135, 84, 0.08) 100%); color: var(--color-secondary); }
+  .cat-icon-3 { background: linear-gradient(135deg, rgba(13, 110, 253, 0.12) 0%, rgba(25, 135, 84, 0.12) 100%); color: var(--color-primary); }
+  .cat-icon-4 { background: linear-gradient(135deg, rgba(25, 135, 84, 0.12) 0%, rgba(25, 135, 84, 0.08) 100%); color: var(--color-secondary); }
+  .cat-icon-5 { background: linear-gradient(135deg, rgba(15, 81, 50, 0.15) 0%, rgba(15, 81, 50, 0.08) 100%); color: #0f5132; }
+  .cat-icon-6 { background: linear-gradient(135deg, rgba(10, 88, 202, 0.15) 0%, rgba(10, 88, 202, 0.08) 100%); color: #0a58ca; }
+  .block-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .medicine-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(13, 110, 253, 0.06);
+    border: 1px solid rgba(13, 110, 253, 0.1);
+  }
+  .medicine-section-image {
+    overflow: hidden;
+  }
+  .medicine-section-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    min-height: 320px;
+  }
+  .medicine-section-details {
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+  .medicine-section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+  }
+  .medicine-section-desc {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem;
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+  .medicine-section-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  .medicine-section-items li {
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .medicine-section-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.35em;
+    height: 0.35em;
+    background: var(--color-primary);
+    border-radius: 50%;
+  }
+  @media (max-width: 768px) {
+    .medicine-section {
+      grid-template-columns: 1fr;
+    }
+    .medicine-section-image {
+      order: -1;
+    }
+    .medicine-section-image img {
+      min-height: 240px;
+    }
+  }
+  .surgical-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(13, 110, 253, 0.06);
+    border: 1px solid rgba(13, 110, 253, 0.1);
+  }
+  .surgical-section-details {
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+  .surgical-section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+  }
+  .surgical-section-desc {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem;
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+  .surgical-section-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  .surgical-section-items li {
+    padding: 0.3rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .surgical-section-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.35em;
+    height: 0.35em;
+    background: var(--color-primary);
+    border-radius: 50%;
+  }
+  .surgical-section-image {
+    overflow: hidden;
+  }
+  .surgical-section-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    min-height: 320px;
+  }
+  @media (max-width: 768px) {
+    .surgical-section {
+      grid-template-columns: 1fr;
+    }
+    .surgical-section-image img {
+      min-height: 240px;
+    }
+  }
+  .card-items {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  .card-items li {
+    padding: 0.25rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .card-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.35em;
+    height: 0.35em;
+    background: var(--color-primary);
+    border-radius: 50%;
+  }
+  .products-cta-box {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.08) 0%, rgba(25, 135, 84, 0.1) 100%);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    border-radius: 1rem;
+    text-align: center;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .products-cta {
+    color: var(--color-text);
+    margin: 0 0 1.25rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  @media (max-width: 576px) {
+    .page-hero .page-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>

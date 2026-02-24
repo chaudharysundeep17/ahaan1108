@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  currentPath: string;
+}
+
+const { lang, title, description = 'Kuldeep Pharmacy - Wholesale Distributor in Bareilly, Uttar Pradesh. Licensed wholesale distributor of medicines and healthcare products.', currentPath } = Astro.props;
+
+const t = getTranslations(lang);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} | {t.siteName}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header lang={lang} t={t} currentPath={currentPath} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} t={t} />
+  </body>
+</html>

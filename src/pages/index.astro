@@ -1,0 +1,18 @@
+---
+// Redirect root to default language so / works in dev (Netlify uses netlify.toml for prod)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0;url=/en/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Kuldeep Pharmacy – Redirecting…</title>
+    <script>
+      window.location.replace('/en/');
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/en/">English</a>…</p>
+  </body>
+</html>

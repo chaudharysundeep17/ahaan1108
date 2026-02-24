@@ -1,0 +1,496 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTranslations } from '../../i18n';
+import type { Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'hi' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = getTranslations(lang);
+const currentPath = `/${lang}/`;
+---
+
+<BaseLayout lang={lang} title={t.home.heroTitle} description={t.home.heroSubtitle} currentPath={currentPath}>
+  <section class="hero hero-video-block">
+    <div class="video-container">
+      <div class="videoPlayer">
+        <div class="videoPlayer_layer">
+          <video muted loop preload="auto" autoplay playsinline aria-hidden="true">
+            <source src="https://assets.mixkit.co/videos/17706/17706-720.mp4" type="video/mp4" />
+            Your browser does not support the video element.
+          </video>
+        </div>
+      </div>
+    </div>
+    <div class="hero-overlay">
+      <div class="container hero-content">
+        <h1 class="hero-title">{t.home.heroTitle}</h1>
+        <p class="hero-subtitle">{t.home.heroSubtitle}</p>
+        <div class="hero-cta">
+          <a href={`/${lang}/contact`} class="btn btn-primary">{t.home.ctaPrimary}</a>
+          <a href={`/${lang}/products`} class="btn btn-outline">{t.home.ctaSecondary}</a>
+        </div>
+      </div>
+      <a href="#intro" class="scroll_btn" aria-label="Scroll down">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+        <span>scroll</span>
+      </a>
+    </div>
+  </section>
+  <section class="intro intro-bg" id="intro">
+    <div class="intro-overlay" aria-hidden="true"></div>
+    <div class="container intro-content">
+      <h2 class="section-title intro-title">{t.home.introTitle}</h2>
+      <p class="intro-text">{t.home.introText}</p>
+    </div>
+  </section>
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">{t.home.featuresTitle}</h2>
+      <div class="features-grid">
+        <div class="card feature-card-pricing">
+          <div class="feature-card-pricing-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3 class="card-title">{t.home.feature1Title}</h3>
+          <p class="card-text">{t.home.feature1Text}</p>
+          {t.home.feature1Items && t.home.feature1Items.length > 0 && (
+            <ul class="feature-card-items">
+              {t.home.feature1Items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div class="card feature-card-trusted">
+          <div class="feature-card-supply-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 class="card-title">{t.home.feature2Title}</h3>
+          <p class="card-text">{t.home.feature2Text}</p>
+          {t.home.feature2Items && t.home.feature2Items.length > 0 && (
+            <ul class="feature-card-items">
+              {t.home.feature2Items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div class="card feature-card-pricing">
+          <div class="feature-card-pricing-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <h3 class="card-title">{t.home.feature3Title}</h3>
+          <p class="card-text">{t.home.feature3Text}</p>
+          {t.home.feature3Items && t.home.feature3Items.length > 0 && (
+            <ul class="feature-card-items">
+              {t.home.feature3Items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div class="card feature-card-trusted">
+          <div class="feature-card-trusted-badge" aria-hidden="true">✓</div>
+          <h3 class="card-title">{t.home.feature4Title}</h3>
+          <p class="card-text">{t.home.feature4Text}</p>
+          {t.home.feature4Items && t.home.feature4Items.length > 0 && (
+            <ul class="feature-card-items">
+              {t.home.feature4Items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <h2 class="section-title stats-title">{t.home.statsTitle}</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value">{t.home.stat1Value}</span>
+          <span class="stat-label">{t.home.stat1Label}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{t.home.stat2Value}</span>
+          <span class="stat-label">{t.home.stat2Label}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{t.home.stat3Value}</span>
+          <span class="stat-label">{t.home.stat3Label}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{t.home.stat4Value}</span>
+          <span class="stat-label">{t.home.stat4Label}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="service-section">
+    <div class="container">
+      <h2 class="section-title">{t.home.serviceTitle}</h2>
+      <p class="service-text">{t.home.serviceText}</p>
+      <div class="service-areas">
+        {t.home.serviceAreas.map((area) => (
+          <span class="service-tag">{area}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="partner-cta">
+    <div class="container partner-cta-inner">
+      <h2 class="partner-cta-title">{t.home.partnerCtaTitle}</h2>
+      <p class="partner-cta-text">{t.home.partnerCtaText}</p>
+      <a href={`/${lang}/partner`} class="btn btn-primary btn-lg">{t.home.partnerCtaButton}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a58ca 0%, #157347 100%);
+  }
+  .hero-video-block .video-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-video-block .videoPlayer {
+    width: 100%;
+    height: 100%;
+  }
+  .hero-video-block .videoPlayer_layer {
+    width: 100%;
+    height: 100%;
+  }
+  .hero-video-block .videoPlayer_layer video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-overlay {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.5) 100%);
+    text-align: center;
+  }
+  .hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+  .hero-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 1rem;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.95);
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-cta .btn-outline {
+    color: #fff;
+    border-color: #fff;
+  }
+  .hero-cta .btn-outline:hover {
+    background: #fff;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  .scroll_btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1rem;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.75rem;
+    text-transform: lowercase;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .scroll_btn:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+  .scroll_btn svg {
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+  .intro {
+    position: relative;
+    min-height: 420px;
+    padding: 4.5rem 0;
+    display: flex;
+    align-items: center;
+  }
+  .intro-bg {
+    background-image: url('https://images.unsplash.com/photo-1548013146-64979135e304?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .intro-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(13, 110, 253, 0.72) 0%, rgba(25, 135, 84, 0.78) 100%);
+    pointer-events: none;
+  }
+  .intro-content {
+    position: relative;
+    z-index: 1;
+  }
+  .intro-title {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    margin-bottom: 1rem;
+    font-size: 1.85rem;
+  }
+  .intro-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    max-width: 780px;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+  }
+  .features {
+    padding: 2rem 0 3rem;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .feature-card-pricing {
+    position: relative;
+    background: linear-gradient(145deg, rgba(25, 135, 84, 0.08) 0%, rgba(13, 110, 253, 0.06) 100%);
+    border: 2px solid var(--color-secondary);
+    box-shadow: 0 4px 16px rgba(25, 135, 84, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  .feature-card-pricing:hover {
+    box-shadow: 0 8px 24px rgba(25, 135, 84, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .feature-card-pricing .card-title {
+    color: var(--color-secondary);
+    font-size: 1.15rem;
+  }
+  .feature-card-pricing .feature-card-items li::before {
+    background: var(--color-secondary);
+  }
+  .feature-card-pricing .feature-card-pricing-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .feature-card-pricing .feature-card-pricing-icon svg {
+    flex-shrink: 0;
+  }
+  .feature-card-trusted {
+    position: relative;
+    background: linear-gradient(145deg, rgba(13, 110, 253, 0.08) 0%, rgba(25, 135, 84, 0.1) 100%);
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.15), 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  .feature-card-trusted:hover {
+    box-shadow: 0 8px 24px rgba(13, 110, 253, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  .feature-card-trusted .card-title {
+    color: var(--color-primary);
+    font-size: 1.15rem;
+  }
+  .feature-card-trusted .feature-card-supply-icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .feature-card-trusted .feature-card-supply-icon svg {
+    flex-shrink: 0;
+  }
+  .feature-card-trusted .feature-card-trusted-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .feature-card-trusted .feature-card-items li::before {
+    background: var(--color-secondary);
+  }
+  .feature-card-items {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  .feature-card-items li {
+    padding: 0.2rem 0;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .feature-card-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 0.35em;
+    height: 0.35em;
+    background: var(--color-primary);
+    border-radius: 50%;
+  }
+  .stats-section {
+    padding: 3rem 0;
+    background: linear-gradient(180deg, rgba(13, 110, 253, 0.06) 0%, rgba(25, 135, 84, 0.04) 100%);
+  }
+  .stats-title {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .stat-card {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(13, 110, 253, 0.1);
+  }
+  .stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.35rem;
+  }
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+  .service-section {
+    padding: 3rem 0;
+  }
+  .service-text {
+    max-width: 640px;
+    margin: 0 0 1.5rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+  .service-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .service-tag {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    background: rgba(13, 110, 253, 0.1);
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+  }
+  .partner-cta {
+    padding: 3.5rem 0;
+    background: linear-gradient(135deg, #0a58ca 0%, #157347 100%);
+  }
+  .partner-cta-inner {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .partner-cta-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 1rem;
+  }
+  .partner-cta-text {
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 0 1.5rem;
+    line-height: 1.65;
+  }
+  .partner-cta .btn-primary {
+    background: #fff;
+    color: var(--color-primary);
+  }
+  .partner-cta .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary-dark);
+  }
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+  }
+</style>
